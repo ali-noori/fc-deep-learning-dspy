@@ -11,6 +11,13 @@ from .types import DatasetFederatedConfig
 from .types import DatasetCentralizedConfig
 from .types import DatasetSimulationConfig
 
+# helper function handle, empty logic.mode considered as logic.dir = "file"
+def _logic_block(logic_dir: str) -> dict:
+    """'.' (or empty) means no split folder: one split, read the data folder itself (logic.mode file)."""
+    if logic_dir.strip() in ("", "."):
+        return {"mode": "file", "dir": "."}
+    return {"mode": "directory", "dir": logic_dir}
+
 
 class DatasetOutputWriter:
     def __init__(self, settings: Settings, package_dir: Path) -> None:
@@ -34,10 +41,7 @@ class DatasetOutputWriter:
                 "central_test": None,
                 "detail": {},
             },
-            "logic": {
-                "mode": "directory",
-                "dir": config.logic_dir,
-            },
+            "logic": _logic_block(config.logic_dir),
         }
     def build_yaml_dict_centralized(self, config: DatasetCentralizedConfig, execution_mode: str) -> dict:
         return {
@@ -50,10 +54,7 @@ class DatasetOutputWriter:
                 "central_test": None,
                 "detail": {},
             },
-            "logic": {
-                "mode": "directory",
-                "dir": config.logic_dir,
-            },
+            "logic": _logic_block(config.logic_dir),
         }
     def build_yaml_dict_simulation(self, config: DatasetSimulationConfig, execution_mode: str) -> dict:
         return {
@@ -68,10 +69,7 @@ class DatasetOutputWriter:
                 "central_test": None,
                 "detail": {},
             },
-            "logic": {
-                "mode": "directory",
-                "dir": config.logic_dir,
-            },
+            "logic": _logic_block(config.logic_dir),
         }
 
     def write_federated(self, config: DatasetFederatedConfig, execution_mode: str) -> Path:

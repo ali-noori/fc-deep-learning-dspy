@@ -281,6 +281,61 @@ FEWSHOT_PAIRS_FEDERATED: list[tuple[str, str, str, str, str]] = [
         "test.npz",
         "data",
     ),
+    # --- non-cross-validation: no split folder -> logic_dir "." (file mode) ---
+    (
+        "Federated learning on two clients: sample_data_cutomized/MNIST/non_cross_validation_sample/c1 "
+        "and sample_data_cutomized/MNIST/non_cross_validation_sample/c2. "
+        "Train file is train.npz, test file is test.npz.",
+        "sample_data_cutomized/MNIST/non_cross_validation_sample/c1,"
+        "sample_data_cutomized/MNIST/non_cross_validation_sample/c2",
+        "train.npz",
+        "test.npz",
+        ".",
+    ),
+    (
+        "I use two clients: sample_data_cutomized/MNIST/non_cross_validation_sample/c1 and "
+        "sample_data_cutomized/MNIST/non_cross_validation_sample/c2. "
+        "Train file is train.npz, test file is test.npz.",
+        "sample_data_cutomized/MNIST/non_cross_validation_sample/c1,"
+        "sample_data_cutomized/MNIST/non_cross_validation_sample/c2",
+        "train.npz",
+        "test.npz",
+        ".",
+    ),
+    (
+        "data_dir1: sample_data/c1\n"
+        "data_dir2: sample_data/c2\n"
+        "train_dataset_file_name: train.npz\n"
+        "test_dataset_file_name: test.npz\n"
+        "logic_dir: .",
+        "sample_data/c1,sample_data/c2",
+        "train.npz",
+        "test.npz",
+        ".",
+    ),
+    (
+        "Two sites, sample_data/c1 and sample_data/c2. train.npz and test.npz are directly "
+        "inside each site folder, there are no split folders.",
+        "sample_data/c1,sample_data/c2",
+        "train.npz",
+        "test.npz",
+        ".",
+    ),
+    (
+        "pls sample_data\\c1 and sample_data\\c2, trian.npz and test.npz, no folds",
+        "sample_data/c1,sample_data/c2",
+        "train.npz",
+        "test.npz",
+        ".",
+    ),
+    (
+        "Non-cross-validation run on two clients: sample_data/c1 and sample_data/c2. "
+        "Train file is train.npz, test file is test.npz.",
+        "sample_data/c1,sample_data/c2",
+        "train.npz",
+        "test.npz",
+        ".",
+    ),
 ]
 
 # (user_message, data_dir, train_dataset_file_name, test_dataset_file_name, logic_dir)
@@ -534,6 +589,57 @@ FEWSHOT_PAIRS_CENTRALIZED: list[tuple[str, str, str, str, str]] = [
         "train.npz",
         "test.npz",
         "data",
+    ),
+    # --- non-cross-validation: no split folder -> logic_dir "." (file mode) ---
+    (
+        "Centralized: train on this one machine with one dataset, no clients and no federation. "
+        "The data folder is sample_data_cutomized/MNIST/non_cross_validation_sample/c1. "
+        "Train file is train.npz, test file is test.npz.",
+        "sample_data_cutomized/MNIST/non_cross_validation_sample/c1",
+        "train.npz",
+        "test.npz",
+        ".",
+    ),
+    (
+        "The data folder is sample_data_cutomized/MNIST/non_cross_validation_sample/c1. "
+        "Train file is train.npz, test file is test.npz.",
+        "sample_data_cutomized/MNIST/non_cross_validation_sample/c1",
+        "train.npz",
+        "test.npz",
+        ".",
+    ),
+    (
+        "data_dir: sample_data_centralized\n"
+        "train_dataset_file_name: train.npz\n"
+        "test_dataset_file_name: test.npz\n"
+        "logic_dir: .",
+        "sample_data_centralized",
+        "train.npz",
+        "test.npz",
+        ".",
+    ),
+    (
+        "One folder sample_data_centralized. train.npz and test.npz sit directly in it, "
+        "there are no split folders.",
+        "sample_data_centralized",
+        "train.npz",
+        "test.npz",
+        ".",
+    ),
+    (
+        "pls one dir sample_data_centralized. trian.npz and test.npz. no fold folders",
+        "sample_data_centralized",
+        "train.npz",
+        "test.npz",
+        ".",
+    ),
+    (
+        "No cross validation, a single train/test split in sample_data_centralized. "
+        "Files are train.npz and test.npz.",
+        "sample_data_centralized",
+        "train.npz",
+        "test.npz",
+        ".",
     ),
 ]
 
@@ -848,5 +954,63 @@ FEWSHOT_PAIRS_SIMULATION: list[tuple[str, str, str, str, str, str]] = [
         "train.npz",
         "test.npz",
         "data",
+    ),
+    # --- non-cross-validation: no split folder -> logic_dir "." (file mode) ---
+    (
+        "Simulation: pretend there are two clients on this machine, no real remote sites. "
+        "The simulation folder is sample_data_cutomized/MNIST/non_cross_validation_sample "
+        "with client folders c1 and c2. Train file is train.npz, test file is test.npz.",
+        "sample_data_cutomized/MNIST/non_cross_validation_sample",
+        "c1,c2",
+        "train.npz",
+        "test.npz",
+        ".",
+    ),
+    (
+        "The simulation folder is sample_data_cutomized/MNIST/non_cross_validation_sample "
+        "with client folders c1 and c2. Train file is train.npz, test file is test.npz.",
+        "sample_data_cutomized/MNIST/non_cross_validation_sample",
+        "c1,c2",
+        "train.npz",
+        "test.npz",
+        ".",
+    ),
+    (
+        "data_dir: sample_data_simulation\n"
+        "client_dir1: c1\n"
+        "client_dir2: c2\n"
+        "train_dataset_file_name: train.npz\n"
+        "test_dataset_file_name: test.npz\n"
+        "logic_dir: .",
+        "sample_data_simulation",
+        "c1,c2",
+        "train.npz",
+        "test.npz",
+        ".",
+    ),
+    (
+        "root sample_data_simulation, clients c1,c2, train.npz test.npz, no split folders",
+        "sample_data_simulation",
+        "c1,c2",
+        "train.npz",
+        "test.npz",
+        ".",
+    ),
+    (
+        "pls sim root sample_data_simulation, clients c1 c2. trian.npz and test.npz. no folds",
+        "sample_data_simulation",
+        "c1,c2",
+        "train.npz",
+        "test.npz",
+        ".",
+    ),
+    (
+        "Non-cross-validation simulation: root sample_data_simulation, clients c1 and c2, "
+        "train.npz and test.npz.",
+        "sample_data_simulation",
+        "c1,c2",
+        "train.npz",
+        "test.npz",
+        ".",
     ),
 ]

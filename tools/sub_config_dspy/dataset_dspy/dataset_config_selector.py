@@ -33,7 +33,10 @@ class ParseDatasetFederatedConfigSignature(dspy.Signature):
       Keep the exact basename stem the user stated. For the common pair train.npz/test.npz: if the user
       writes train.npz but mistypes the other as test.npy (or the reverse), correct the mistyped one to .npz.
       Only keep .npy when the user clearly intends numpy files (e.g. both train.npy and test.npy).
-    - logic_dir is the folder name under mnt/input (often "data"), not a host path and not part of train/test.
+    - logic_dir is the folder name under mnt/input that contains the split subfolders (often "data"),
+      not a host path and not part of train/test. If the user names no split folder, or describes the
+      run as non-cross-validation / no cross validation / no folds / a single train-test split, there is
+      no logic directory: output exactly "." (one dot). Never invent "data" when the user did not mention it.
     """
 
     user_message: str = dspy.InputField(
@@ -62,7 +65,11 @@ class ParseDatasetFederatedConfigSignature(dspy.Signature):
         )
     )
     logic_dir: str = dspy.OutputField(
-        desc="Folder name under mnt/input that contains split subfolders (e.g. data)."
+        desc=(
+            "Folder name under mnt/input that contains split subfolders (e.g. data), "
+            'or "." when no split folder is given (non-cross-validation: train/test files lie '
+            "directly in the data folder)."
+        )
     )
 
 
@@ -85,7 +92,10 @@ class ParseDatasetCentralizedConfigSignature(dspy.Signature):
       Keep the exact basename stem the user stated. For the common pair train.npz/test.npz: if the user
       writes train.npz but mistypes the other as test.npy (or the reverse), correct the mistyped one to .npz.
       Only keep .npy when the user clearly intends numpy files (e.g. both train.npy and test.npy).
-    - logic_dir is the folder name under mnt/input (often "data"), not a host path and not part of train/test.
+    - logic_dir is the folder name under mnt/input that contains the split subfolders (often "data"),
+      not a host path and not part of train/test. If the user names no split folder, or describes the
+      run as non-cross-validation / no cross validation / no folds / a single train-test split, there is
+      no logic directory: output exactly "." (one dot). Never invent "data" when the user did not mention it.
     """
 
     user_message: str = dspy.InputField(
@@ -114,7 +124,11 @@ class ParseDatasetCentralizedConfigSignature(dspy.Signature):
         )
     )
     logic_dir: str = dspy.OutputField(
-        desc="Folder name under mnt/input that contains split subfolders (e.g. data)."
+        desc=(
+            "Folder name under mnt/input that contains split subfolders (e.g. data), "
+            'or "." when no split folder is given (non-cross-validation: train/test files lie '
+            "directly in the data folder)."
+        )
     )
 
 
@@ -137,7 +151,10 @@ class ParseDatasetSimulationConfigSignature(dspy.Signature):
       Keep the exact basename stem the user stated. For the common pair train.npz/test.npz: if the user
       writes train.npz but mistypes the other as test.npy (or the reverse), correct the mistyped one to .npz.
       Only keep .npy when the user clearly intends numpy files (e.g. both train.npy and test.npy).
-    - logic_dir is the folder name under mnt/input (often "data"), not a host path and not part of train/test.
+    - logic_dir is the folder name under mnt/input that contains the split subfolders (often "data"),
+      not a host path and not part of train/test. If the user names no split folder, or describes the
+      run as non-cross-validation / no cross validation / no folds / a single train-test split, there is
+      no logic directory: output exactly "." (one dot). Never invent "data" when the user did not mention it.
     """
 
     user_message: str = dspy.InputField(
@@ -172,7 +189,11 @@ class ParseDatasetSimulationConfigSignature(dspy.Signature):
         )
     )
     logic_dir: str = dspy.OutputField(
-        desc="Folder name under mnt/input that contains split subfolders (e.g. data)."
+        desc=(
+            "Folder name under mnt/input that contains split subfolders (e.g. data), "
+            'or "." when no split folder is given (non-cross-validation: train/test files lie '
+            "directly in the data folder)."
+        )
     )
 
 
