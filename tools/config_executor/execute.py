@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import shutil
 import subprocess
 import sys
@@ -304,7 +305,7 @@ class ConfigExecutor:
                 found.add(path.resolve())
         return found
 
-    def wait_for_new_result_zips(self, before: set[Path]) -> None:
+    def wait_for_new_result_zips(self, before: set[Path]) -> set[Path]:
         """Wait until new result zips appear and stop growing. No time limit."""
         tests_dir = self.tests_dir()
         print(f"ConfigExecutor: waiting for new result zips under {tests_dir} (Ctrl+C to stop)")
@@ -325,12 +326,24 @@ class ConfigExecutor:
                     quiet_since is not None
                     and time.monotonic() - quiet_since >= _RESULT_SETTLE_S
                 ):
-                    return
+                    return now - before
             elif time.monotonic() - last_status >= _RESULT_STATUS_EVERY_S:
                 minutes = int((time.monotonic() - started) // 60)
                 print(f"ConfigExecutor: still waiting for result zips ({minutes} min)")
                 last_status = time.monotonic()
             time.sleep(_RESULT_POLL_S)
+
+    def name_result_zips(self, zips: set[Path], test_name: str) -> None:
+        """Put the test name into the zip names: results_test_4_<name>_client_0_...zip."""
+        if not test_name:
+            return
+        for path in sorted(zips):
+            new_name = re.sub(
+                r"(results_test_\d+_)", rf"\1{test_name}_", path.name, count=1, flags=re.IGNORECASE
+            )
+            if new_name != path.name:
+                path.rename(path.with_name(new_name))
+                print(f"ConfigExecutor: {path.name} -> {new_name}")
 
     def run_accuracy_report(self) -> None:
         """Print accuracy for the last test (report_accuracy.py with no --path)."""
@@ -354,13 +367,16 @@ class ConfigExecutor:
             print("ConfigExecutor: cancelled.")
             return 0
 
+        # Only letters, digits, "_" and "-" are kept, so the name is safe inside a file name.
+        test_name = re.sub(r"[^A-Za-z0-9_-]+", "_", input("Test Name: ").strip()).strip("_")
         zips_before = self.snapshot_result_zips()
         completed = subprocess.run(command, cwd=self.repo_root, check=False)
         exit_code = int(completed.returncode or 0)
         if exit_code == 0 and not self.keep_staging:
             self.clear_staging_dir()
         if exit_code == 0:
-            self.wait_for_new_result_zips(zips_before)
+            new_zips = self.wait_for_new_result_zips(zips_before)
+            self.name_result_zips(new_zips, test_name)
             self.run_accuracy_report()
         return exit_code
 
