@@ -46,20 +46,14 @@ def build_final_intake(
     merged["new_architecture_name"] = new_architecture_name.strip()
     merged["save_new_architecture"] = save_new_architecture.strip()
     
-    # In order to compensate the model weakness:
-    # Known weakness of the model extractor: it may file a plain model request (e.g. "pre-trained EfficientNet_B0
-    # model") under architecture_description. The "No" choice says no new model is wanted, so we compensate by moving it.
-    if (
-        merged["new_architecture"] == "No"
-        and not merged["model_selection"]
-        and merged["architecture_description"]
-    ):
-        print(
-            "Agent: no model name was extracted, so your text is used as the model request: "
-            f"{merged['architecture_description']!r}"
-        )
-        merged["model_selection"] = merged["architecture_description"]
+    # The user's Yes/No choice decides which of the two model fields is used; the other one stays empty.
+    # The model extractor may file the request under the wrong field, or fill both.
+    if merged["new_architecture"] == "No":
+        merged["model_selection"] = merged["model_selection"] or merged["architecture_description"]
         merged["architecture_description"] = ""
+    elif merged["new_architecture"] == "Yes":
+        merged["architecture_description"] = merged["architecture_description"] or merged["model_selection"]
+        merged["model_selection"] = ""
     check_compatible(merged)
     if merged["new_architecture"] == "Yes":
         model_name = merged["new_architecture_name"]
